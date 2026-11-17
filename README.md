@@ -10,6 +10,12 @@ Built on the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/W
 
 ---
 
+## Try Persian transcription
+
+Run `npm install` and `npm run dev`, then open the local URL printed by Vite. Select Persian, press **Start**, allow microphone access and say **امروز هوا آفتابی است**. Pause and check the editable transcript.
+
+If you deny microphone access, the demo keeps the permission message visible after recognition ends. Allow the microphone in the site's browser settings and press **Start** again. Browsers without speech recognition show a compatibility notice and disable **Start**.
+
 ## Install
 
 ```bash

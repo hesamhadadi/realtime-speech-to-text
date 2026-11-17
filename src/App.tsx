@@ -164,13 +164,18 @@ export default function App() {
     rec.interimResults = true;
     rec.lang = lang;
 
-    rec.onstart = () => setStatus("Listening…");
+    let recognitionFailed = false;
+    rec.onstart = () => {
+      recognitionFailed = false;
+      setStatus("Listening…");
+    };
     rec.onend = () => {
-      setStatus("Stopped");
+      if (!recognitionFailed) setStatus("Stopped");
       setIsListening(false);
       setInterimText("");
     };
     rec.onerror = (e: any) => {
+      recognitionFailed = true;
       const msg =
         e?.error === "not-allowed"
           ? "Microphone access denied — please allow in browser settings."
@@ -689,7 +694,7 @@ export default function App() {
               ref={textareaRef}
               value={finalText}
               onChange={(e) => setFinalText(e.target.value)}
-              placeholder="Press Start and begin speaking…"
+              placeholder={lang === "fa-IR" ? "روی Start بزنید و بگویید: امروز هوا آفتابی است." : "Press Start and begin speaking…"}
               className="vs-ta"
               style={{ height: 240, minHeight: 120 }}
               dir={lang === "fa-IR" ? "rtl" : "ltr"}
